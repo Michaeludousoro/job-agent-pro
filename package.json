@@ -1,0 +1,33 @@
+{
+  "name": "job-agent-pro",
+  "version": "0.1.0",
+  "description": "A privacy-first Agent Skill and CLI for evidence-based job discovery, semantic matching, tailored applications with human-approval guardrails, and full-pipeline outcome tracking.",
+  "type": "module",
+  "bin": {
+    "job-agent-pro": "bin/job-agent-pro.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skill/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check bin/job-agent-pro.mjs && node --check src/cli/index.mjs && for f in src/core/*.mjs; do node --check \"$f\"; done",
+    "prepack": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "job-search",
+    "job-application",
+    "career",
+    "pipeline",
+    "ats"
+  ],
+  "license": "MIT"
+}
